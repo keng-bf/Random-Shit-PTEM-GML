@@ -1,0 +1,9 @@
+gml 
+//Menu 1
+http_get_file("https://file.garden/aKxrZbVxdUrS2u20/Another%20Configmenu/mu_configmenu1.ogg","music/mu_configmenu1.ogg")
+http_get_file("https://file.garden/aKxrZbVxdUrS2u20/Another%20Configmenu/spr_configmenu1.png","sprites/spr_configmenu1.png")
+
+//Menu 2
+http_get_file("https://file.garden/aKxrZbVxdUrS2u20/Another%20Configmenu/mu_options_summer.ogg","music/mu_options_summer.ogg")
+http_get_file("https://file.garden/aKxrZbVxdUrS2u20/Another%20Configmenu/sfx_harpnoise.ogg","music/sfx_harpnoise.ogg")
+http_get_file("https://file.garden/aKxrZbVxdUrS2u20/Another%20Configmenu/spr_tobdog_summer.png","sprites/spr_tobdog_summer.png")

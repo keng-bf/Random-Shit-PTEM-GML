@@ -1,4 +1,0 @@
-gml 
-//Menu 1
-http_get_file("https://file.garden/aKxrZbVxdUrS2u20/Another%20Configmenu/mu_configmenu1.ogg","music/mu_configmenu1.ogg")
-http_get_file("https://file.garden/aKxrZbVxdUrS2u20/Another%20Configmenu/spr_configmenu1.png","sprites/spr_configmenu1.png")

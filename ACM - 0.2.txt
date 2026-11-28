@@ -30,20 +30,34 @@ options = [
 select = 0;selecty = 0
 
 //WIP
-configmenu = irandom_range(1, 1)
+configmenu = irandom_range(1, 2)
 switch configmenu
 {
-	default:
+	case 1:
 		mu = scr_music(audio_create_stream("music/mu_configmenu1.ogg"))
+		break
+		
+	default:
+		mu = -4
 		break
 }
 spr_configmenu1 = ea("configmenu1")
+spr_tobdog_summer = ea("tobdog_summer", 2, 15, 22)
+//
+
+// MENU 2
+intro = (configmenu == 2) ? 1 : 0;
+rectile = 0;siner = 0;
+extreme = 0;extreme2 = 0;
 //
 instance_deactivate_all(1);
 var _nopause = [obj_inputAssigner, obj_virtual_controller, obj_virtual_controller_manager, obj_elite_controller, obj_screensizer, obj_savesystem]
 for (var i=0; i<array_length(_nopause);i++)
 {instance_activate_object(_nopause[i])};
-step_event=@'scr_getinput();
+step_event=@'
+if intro
+	exit;
+scr_getinput();
 var _input=(key_down2-key_up2);
 var _opt = options[select]
 select += _input
@@ -93,13 +107,39 @@ layer_set_visible(layer_get_id("Tiles_Foreground1"), !global.hidetiles);
 layer_set_visible(layer_get_id("Tiles_Foreground2"), !global.hidetiles);
 layer_set_visible(layer_get_id("Tiles_Foreground3"), !global.hidetiles);
 '
-drawgui_event=@'switch configmenu
+drawgui_event=@'draw_set_font(global.bigfont);
+switch configmenu
 {
 	case 1:
 		draw_sprite_tiled(spr_configmenu1, 0, 0, 0 - selecty)
 		break
+		
+	case 2:
+		draw_set_color(c_black)
+		draw_rectangle(960, -10, -1, 540, false);
+		draw_set_color(c_white)
+		extreme2 += 0.5;
+    
+		if (extreme2 >= 240)
+		{
+			extreme += 0.5;
+        
+			if (extreme >= 1100 && abs(sin(siner / 15)) < 0.1)
+			{
+				extreme = 0;
+				extreme2 = 0;
+			}
+		}
+    
+		siner += 0.5;
+		draw_sprite_ext(spr_tobdog_summer, floor(siner / 15), 750, 500, 4 + (sin(siner / 15) * (0.2 + (extreme / 900))), 4 - (sin(siner / 15) * (0.2 + (extreme / 900))), 0, c_white, 1);
+		draw_set_color(c_yellow);
+		draw_circle(774 + (cos(siner / 18) * 6), 120 + (sin(siner / 18) * 6), 84 + (sin(siner / 6) * 4), 0);
+		draw_set_color(c_gray);
+		draw_text_transformed(550 + sin(siner / 12), 250 + cos(siner / 12), "TRY TO WITHSTAND\nTHE SUN S LIFE-\nGIVING RAYS", 1, 1, -20);
+		break
 }
-draw_set_font(global.bigfont);draw_set_colour(c_white);draw_set_halign(fa_left);draw_set_valign(fa_middle);
+draw_set_colour(c_white);draw_set_halign(fa_left);draw_set_valign(fa_middle);
 var _col = (select == 0) ? c_white : c_gray
 draw_text_colour(50, 200 - selecty, "BACK", _col, _col, _col, _col, 1)
 for (var j=1; j<array_length(options);j++)
@@ -107,6 +147,25 @@ for (var j=1; j<array_length(options);j++)
     var _opt = options[j]
     _col = (select == j) ? c_white : c_gray
     draw_text_colour(50, 200 + (j * 30) - selecty, _opt[0] + ": " + (_opt[2] ? "ON" : "OFF"), _col, _col, _col, _col, 1)
+}
+if configmenu == 2
+{
+if (intro == 1)
+{
+    if (rectile == 64)
+        scr_soundeffect(audio_create_stream("music/sfx_harpnoise.ogg"));
+    
+    rectile += 8;
+    draw_set_color(c_black);
+    draw_rectangle(504 - rectile, -10, -1, 750, false);
+    draw_rectangle(456 + rectile, -10, 990, 750, false);
+    
+    if (rectile >= 680)
+    {
+        mu = scr_music(audio_create_stream("music/mu_options_summer.ogg"))
+        intro = -1;
+    }
+}
 }
 ';
 docommand("reload_gml")}
