@@ -1,9 +1,18 @@
 gml 
-//Menu 1
-http_get_file("https://file.garden/aKxrZbVxdUrS2u20/Another%20Configmenu/mu_configmenu1.ogg","music/mu_configmenu1.ogg")
-http_get_file("https://file.garden/aKxrZbVxdUrS2u20/Another%20Configmenu/spr_configmenu1.png","sprites/spr_configmenu1.png")
+var spr = 
+[
+	"spr_configmenu1",
+	"spr_tobdog_summer",
+]
+var sound =
+[
+	"mu_configmenu1",
+	"mu_options_summer",
+	"sfx_harpnoise",
+]
 
-//Menu 2
-http_get_file("https://file.garden/aKxrZbVxdUrS2u20/Another%20Configmenu/mu_options_summer.ogg","music/mu_options_summer.ogg")
-http_get_file("https://file.garden/aKxrZbVxdUrS2u20/Another%20Configmenu/sfx_harpnoise.ogg","music/sfx_harpnoise.ogg")
-http_get_file("https://file.garden/aKxrZbVxdUrS2u20/Another%20Configmenu/spr_tobdog_summer.png","sprites/spr_tobdog_summer.png")
+for (var i = 0; i < array_length(spr); i++)
+	http_get_file("https://file.garden/aKxrZbVxdUrS2u20/Another%20Configmenu/" + spr[i] + ".png","sprites/" + spr[i] + ".png")
+	
+for (var j = 0; j < array_length(sound); j++)
+	http_get_file("https://file.garden/aKxrZbVxdUrS2u20/Another%20Configmenu/" + sound[j] + ".ogg","music/" + sound[j] + ".ogg")
