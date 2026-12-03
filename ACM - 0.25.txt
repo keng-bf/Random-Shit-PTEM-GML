@@ -14,6 +14,25 @@ global.temp_editormode = obj_fakeeditor_old.editormode
 
 with (instance_create_depth(-128,-128, -15990,obj_custom_object))
 {
+New = (asset_get_index("spr_player_PZ_idle") != -1) ? true : false
+if New
+{
+options = [
+    ["", "", 0], 
+    ["SHOW COLLISIONS", "showcollisions", global.showcollisions], 
+    ["OLD ASSETS", "oldsprites", global.oldsprites], 
+    ["HEATMETER", "heatmetervisible", global.heatmetervisible], 
+    ["FINAL MOVESET", "temp_finalmoveset", global.temp_finalmoveset],
+    ["ENABLE RANK", "showrank", global.showrank],
+    ["HIDE TILES", "hidetiles", global.hidetiles],
+    ["SHOW BINDS", "vkeyui_showbinds", global.vkeyui_showbinds],
+    ["FPS", "vkeyui_showfps", global.vkeyui_showfps],
+    ["OLD EDITOR", "temp_editormode", global.temp_editormode],
+    ["OLD HUD", "oldhud", global.oldhud],
+]
+}
+else
+{
 options = [
     ["", "", 0], 
     ["SHOW COLLISIONS", "showcollisions", global.showcollisions], 
@@ -27,6 +46,7 @@ options = [
     ["OLD EDITOR", "temp_editormode", global.temp_editormode],
     ["OLD HUD", "oldhud", global.oldhud],
 ]
+}
 select = 0;selecty = 0
 
 //WIP
@@ -86,15 +106,24 @@ instance_activate_all();
 audio_stop_sound(mu);
 audio_resume_all();
 scr_soundeffect(sfx_switch2);
-event_perform_object(obj_virtual_controller_manager, ev_other, ev_room_start);
+if New
+{
+	obj_virtual_controller_manager.showcollisions = global.showcollisions;
+	scr_handle_collision_vis();
+}
+else
+	event_perform_object(obj_virtual_controller_manager, ev_other, ev_room_start);
 with (obj_pizzaboxunopen) sprite_index = global.oldsprites ? spr_pizzaboxunopen : spr_pizzaboxunopen_1;
 with (obj_pizzaface) sprite_index = global.oldsprites ? spr_pizzaface : spr_pizzaface_1;
 with (obj_machalleffect) sprite_index = global.oldsprites ? spr_cloudeffect : spr_cloudeffect_1;
 with (obj_player)
 {
     finalmoveset = global.temp_finalmoveset;
-    input_buffer_jump = global.temp_finalmoveset ? 0 : 8;
-    input_buffer_slap = global.temp_finalmoveset ? 0 : 8;
+	if !other.New
+	{
+		input_buffer_jump = global.temp_finalmoveset ? 0 : 8;
+		input_buffer_slap = global.temp_finalmoveset ? 0 : 8;
+	}
 }
 with obj_fakeeditor_old editormode = global.temp_editormode
 layer_set_visible(layer_get_id("Tiles_BG"), !global.hidetiles);
