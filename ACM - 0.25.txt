@@ -15,38 +15,21 @@ global.temp_editormode = obj_fakeeditor_old.editormode
 with (instance_create_depth(-128,-128, -15990,obj_custom_object))
 {
 New = (asset_get_index("spr_player_PZ_idle") != -1) ? true : false
-if New
-{
-options = [
-    ["", "", 0], 
-    ["SHOW COLLISIONS", "showcollisions", global.showcollisions], 
-    ["OLD ASSETS", "oldsprites", global.oldsprites], 
-    ["HEATMETER", "heatmetervisible", global.heatmetervisible], 
-    ["FINAL MOVESET", "temp_finalmoveset", global.temp_finalmoveset],
-    ["ENABLE RANK", "showrank", global.showrank],
-    ["HIDE TILES", "hidetiles", global.hidetiles],
-    ["SHOW BINDS", "vkeyui_showbinds", global.vkeyui_showbinds],
-    ["FPS", "vkeyui_showfps", global.vkeyui_showfps],
-    ["OLD EDITOR", "temp_editormode", global.temp_editormode],
-    ["OLD HUD", "oldhud", global.oldhud],
-]
-}
-else
-{
-options = [
-    ["", "", 0], 
-    ["SHOW COLLISIONS", "showcollisions", global.showcollisions], 
-    ["OLD ASSETS", "oldsprites", global.oldsprites], 
-    ["HEATMETER", "heatmetervisible", global.heatmetervisible], 
-    ["FINAL MOVESET", "temp_finalmoveset", global.temp_finalmoveset],
-    ["ENABLE RANK", "showrank", global.showrank],
-    ["HIDE TILES", "hidetiles", global.hidetiles],
-    ["SHOW BINDS", "showbinds", global.showbinds],
-    ["FPS", "showfps", global.showfps],
-    ["OLD EDITOR", "temp_editormode", global.temp_editormode],
-    ["OLD HUD", "oldhud", global.oldhud],
-]
-}
+var add_option = function(_text, _global)
+{array_push(options, [_text, _global])}
+options = [["", "", 0]] 
+add_option("SHOW COLLISIONS", "showcollisions") 
+add_option("OLD ASSETS", "oldsprites") 
+add_option("HEATMETER", "heatmetervisible")
+add_option("FINAL MOVESET", "temp_finalmoveset")
+add_option("ENABLE RANK", "showrank")
+add_option("HIDE TILES", "hidetiles")
+add_option("SHOW BINDS", New ? "vkeyui_showbinds" : "showbinds")
+add_option("FPS", New ? "vkeyui_showfps" : "showfps")
+add_option("OLD EDITOR", "temp_editormode")
+add_option("OLD HUD", "oldhud")
+for (var i = 1; i < array_length(options); i++)
+	options[i][2] = variable_global_get(options[i][1])
 select = 0;selecty = 0
 
 //WIP
