@@ -24,7 +24,9 @@ if New
 select=1;select2=0;
 char_offset_y=0;char_offset_x=0;
 index=0;sprite2=spr_player_idle
-randombg = choose(bg_secret, bg_secret_2, bg_select, spr_intro_plot1BG, bg_tutorial, bg_space1, bg_ball)
+var rbg = choose("bg_secret", "bg_secret_2", "bg_select", "spr_intro_plot1BG", "bg_tutorial", "bg_space1", "bg_ball")
+rbg = asset_get_index(rbg) != -1 ? asset_get_index(rbg) : bg_secret
+randombg = rbg
 instance_deactivate_all(1);
 var _nopause = [obj_inputAssigner, obj_virtual_controller, obj_virtual_controller_manager, obj_elite_controller, obj_screensizer, obj_savesystem]
 for (var i=0; i<array_length(_nopause);i++)

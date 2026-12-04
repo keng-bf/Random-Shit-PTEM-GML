@@ -1,5 +1,5 @@
 gml audio_pause_all()
-scr_soundeffect(sfx_switch1)
+scr_soundeffect(asset_get_index("sfx_switch1"))
 
 function ea(_spr,_f=1,_x=0,_y=0,_spd=1)
 {
@@ -88,7 +88,7 @@ destroy_event=@'
 instance_activate_all();
 audio_stop_sound(mu);
 audio_resume_all();
-scr_soundeffect(sfx_switch2);
+scr_soundeffect(asset_get_index("sfx_switch2"));
 if New
 {
 	obj_virtual_controller_manager.showcollisions = global.showcollisions;
