@@ -71,11 +71,11 @@ if (key_jump2)
 		paletteselect=other.select2
 	};
 	scr_soundeffect(sfx_collectpizza);
-	scr_soundeffect(sfx_switch2);
+	scr_soundeffect(asset_get_index("sfx_switch2"));
 	instance_destroy()
 }
 
-if (key_slap2){instance_activate_all();scr_soundeffect(sfx_enemyprojectile);scr_soundeffect(sfx_switch2);instance_destroy()};
+if (key_slap2){instance_activate_all();scr_soundeffect(sfx_enemyprojectile);scr_soundeffect(asset_get_index("sfx_switch2"));instance_destroy()};
 
 sprite2=_info[(global.panic ? 4 : 3)]';
 drawgui_event=@'var TIME=current_time*0.04;var _info=character[select];
