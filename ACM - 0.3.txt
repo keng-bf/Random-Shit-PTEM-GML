@@ -32,21 +32,25 @@ for (var i = 1; i < array_length(options); i++)
 	options[i][2] = variable_global_get(options[i][1])
 select = 0;selecty = 0
 
+spr_configmenu1 = ea("configmenu1")
+spr_tobdog_summer = ea("tobdog_summer", 2, 15, 22)
+
+mu_configmenu1 = audio_create_stream("music/mu_configmenu1.ogg")
+mu_options_summer = audio_create_stream("music/mu_options_summer.ogg")
+sfx_harpnoise = audio_create_stream("music/sfx_harpnoise.ogg")
+
 //WIP
 configmenu = irandom_range(1, 2)
 switch configmenu
 {
 	case 1:
-		mu = scr_music(audio_create_stream("music/mu_configmenu1.ogg"))
+		mu = scr_music(mu_configmenu1)
 		break
 		
 	default:
 		mu = -4
 		break
 }
-spr_configmenu1 = ea("configmenu1")
-spr_tobdog_summer = ea("tobdog_summer", 2, 15, 22)
-//
 
 // MENU 2
 intro = (configmenu == 2) ? 1 : 0;
@@ -70,21 +74,30 @@ else if select < 0
     select = array_length(options) - 1
 selecty = (select >= 3) ? (30 * (select - 2)) : 0
 
-if _input != 0 {scr_soundeffect(sfx_step);}
+if _input != 0 {scr_soundeffect(asset_get_index("sfx_step"));}
 if (key_jump)
 {
     if select != 0
     {
         variable_global_set(_opt[1], !_opt[2])
         _opt[2] = variable_global_get(_opt[1])
-        scr_soundeffect(sfx_enemyprojectile);
+        scr_soundeffect(asset_get_index("sfx_enemyprojectile"));
     }
     else
         instance_destroy()
 };
-if (key_slap2){scr_soundeffect(sfx_enemyprojectile);instance_destroy()};
+if (key_slap2)
+{
+	scr_soundeffect(asset_get_index("sfx_enemyprojectile"));
+	instance_destroy()
+};
 ';
 destroy_event=@'
+sprite_delete(spr_configmenu1)
+sprite_delete(spr_tobdog_summer)
+audio_destroy_stream(mu_configmenu1)
+audio_destroy_stream(mu_options_summer)
+audio_destroy_stream(sfx_harpnoise)
 instance_activate_all();
 audio_stop_sound(mu);
 audio_resume_all();
@@ -108,7 +121,7 @@ with (obj_player)
 		input_buffer_slap = global.temp_finalmoveset ? 0 : 8;
 	}
 }
-with obj_fakeeditor_old editormode = global.temp_editormode
+with (obj_fakeeditor_old) editormode = global.temp_editormode
 layer_set_visible(layer_get_id("Tiles_BG"), !global.hidetiles);
 layer_set_visible(layer_get_id("Tiles_BG2"), !global.hidetiles);
 layer_set_visible(layer_get_id("Tiles_BG3"), !global.hidetiles);
@@ -165,7 +178,7 @@ if configmenu == 2
 if (intro == 1)
 {
     if (rectile == 64)
-        scr_soundeffect(audio_create_stream("music/sfx_harpnoise.ogg"));
+        scr_soundeffect(sfx_harpnoise);
     
     rectile += 8;
     draw_set_color(c_black);
@@ -174,7 +187,7 @@ if (intro == 1)
     
     if (rectile >= 680)
     {
-        mu = scr_music(audio_create_stream("music/mu_options_summer.ogg"))
+        mu = scr_music(mu_options_summer)
         intro = -1;
     }
 }
