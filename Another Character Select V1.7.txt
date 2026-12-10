@@ -1,28 +1,25 @@
-gml scr_soundeffect(sfx_switch1)
+gml scr_soundeffect(asset_get_index("sfx_switch1"))
 if !variable_global_exists("pcs_charactertext") global.pcs_charactertext = "CUSTOM"
-with (instance_create_depth(-128,-128, -15990,obj_custom_object))
-{
+with (instance_create_depth(-128,-128, -15990,obj_custom_object)) {
 New = (asset_get_index("spr_player_PZ_idle") != -1) ? true : false
-    character=
+character=
 [
-  //[CHARACTER[0],ISPEPPINO[1],TEXT[2],IDLE[3],IDLE BUT ESCAPE[4],PALETTE[5]],
+  //[CHARACTER[0],ISPEPPINO[1],TEXT[2],IDLE[3],ESCAPEIDLE[4],PALETTE[5]],
     ["",0,global.pcs_charactertext,obj_player.spr_idle,obj_player.spr_panic,obj_player.spr_palette],
-    ["P",1,"PEPPINO",spr_player_idle,spr_player_panic,spr_peppalette],
-    ["P",0,"THE NOISE",spr_playerN_mach,spr_playerN_mach,spr_noisepalette],
-    ["N",0,"POGO NOISE",spr_playerN_pogofall,spr_playerN_pogofall,spr_noisepalette],
-    ["G",1,"GUSTAVO",spr_lonegustavo_idle,spr_lonegustavo_idle,spr_peppalette],
-    ["M",0,"PEPPERMAN",spr_pepperman_idle,spr_pepperman_idle,spr_peppalette],
-    ["V",0,"VIGILANTE",spr_playerV_idle,spr_playerV_panic,spr_peppalette],
-    ["S",0,"SNICK",spr_snick_idle,spr_snick_idle,spr_peppalette]
 ];
+var add_character = function(_CHARACTER = "P", _ISPEPPINO = 1, _TEXT = "PEPPINO", _IDLE = spr_player_idle, _ESCAPEIDLE = spr_player_panic, _PALETTE = spr_peppalette)
+{array_push(character, [_CHARACTER,_ISPEPPINO,_TEXT,_IDLE,_ESCAPEIDLE,_PALETTE])}
+add_character()
+add_character("P",0,"THE NOISE",spr_playerN_mach,spr_playerN_mach,spr_noisepalette)
+add_character("N",0,"POGO NOISE",spr_playerN_pogofall,spr_playerN_pogofall,spr_noisepalette)
+add_character("G",1,"GUSTAVO",spr_lonegustavo_idle,spr_lonegustavo_idle)
+add_character("M",0,"PEPPERMAN",spr_pepperman_idle,spr_pepperman_idle)
+add_character("V",0,"VIGILANTE",spr_playerV_idle,spr_playerV_panic)
+add_character("S",0,"SNICK",spr_snick_idle,spr_snick_idle)
 if New
-	array_push
-(
-	character,
-	["PZ",1,"PIZZELLE",spr_player_PZ_idle,spr_player_PZ_idle_escape,spr_peppalette],
-)
+	add_character("PZ",1,"PIZZELLE",spr_player_PZ_idle,spr_player_PZ_idle_escape,spr_peppalette)
 select=1;select2=0;
-char_offset_y=0;char_offset_x=0;
+char_offset_x=0;char_offset_y=0;
 index=0;sprite2=spr_player_idle
 var rbg = choose("bg_secret", "bg_secret_2", "bg_select", "spr_intro_plot1BG", "bg_tutorial", "bg_space1", "bg_ball")
 rbg = asset_get_index(rbg) != -1 ? asset_get_index(rbg) : bg_secret
@@ -40,7 +37,7 @@ char_offset_x=lerp(char_offset_x,0,0.25);char_offset_y=lerp(char_offset_y,0,0.25
 
 if (_input!=0||_input2!=0)
 {
-	scr_soundeffect(sfx_step);
+	scr_soundeffect(asset_get_index("sfx_step"));
 	char_offset_x=_input2*100
 	char_offset_y=_input*100
 };
@@ -70,12 +67,18 @@ if (key_jump2)
 		}
 		paletteselect=other.select2
 	};
-	scr_soundeffect(sfx_collectpizza);
+	scr_soundeffect(asset_get_index("sfx_collectpizza"));
 	scr_soundeffect(asset_get_index("sfx_switch2"));
 	instance_destroy()
 }
 
-if (key_slap2){instance_activate_all();scr_soundeffect(sfx_enemyprojectile);scr_soundeffect(asset_get_index("sfx_switch2"));instance_destroy()};
+if (key_slap2)
+{
+	instance_activate_all();
+	scr_soundeffect(asset_get_index("sfx_enemyprojectile"));
+	scr_soundeffect(asset_get_index("sfx_switch2"));
+	instance_destroy()
+};
 
 sprite2=_info[(global.panic ? 4 : 3)]';
 drawgui_event=@'var TIME=current_time*0.04;var _info=character[select];
