@@ -17,7 +17,7 @@ with (instance_create_depth(-128,-128, -15990,obj_custom_object))
 New = (asset_get_index("spr_player_PZ_idle") != -1) ? true : false
 var add_option = function(_text, _global)
 {array_push(options, [_text, _global])}
-options = [["", "", 0]] 
+options = [["BACK", "", 0]] 
 add_option("SHOW COLLISIONS", "showcollisions") 
 add_option("OLD ASSETS", "oldsprites") 
 add_option("HEATMETER", "heatmetervisible")
@@ -30,21 +30,35 @@ add_option("OLD EDITOR", "temp_editormode")
 add_option("OLD HUD", "oldhud")
 for (var i = 1; i < array_length(options); i++)
 	options[i][2] = variable_global_get(options[i][1])
-select = 0;selecty = 0
+select = 0;
 
 spr_configmenu1 = ea("configmenu1")
 spr_tobdog_summer = ea("tobdog_summer", 2, 15, 22)
+spr_omori_cursor = ea("omori_cursor", 1, 40, 10)
 
 mu_configmenu1 = audio_create_stream("music/mu_configmenu1.ogg")
 mu_options_summer = audio_create_stream("music/mu_options_summer.ogg")
+mu_omori_room_peaceful = audio_create_stream("music/mu_omori_room_peaceful.ogg")
 sfx_harpnoise = audio_create_stream("music/sfx_harpnoise.ogg")
 
 //WIP
-configmenu = irandom_range(1, 2)
+TESTING = 0
+var _testing = 3
+configmenu = TESTING ? _testing : irandom_range(1, 3)
+
 switch configmenu
 {
 	case 1:
 		mu = scr_music(mu_configmenu1)
+		break
+		
+	case 3:
+		mu = scr_music(mu_omori_room_peaceful)
+		for (var i = 0; i < array_length(options); i++)
+		{
+			options[i][3] = 0 //xoffset
+			options[i][4] = 5 //gotox
+		}
 		break
 		
 	default:
@@ -72,10 +86,9 @@ if select > array_length(options) - 1
     select = 0
 else if select < 0
     select = array_length(options) - 1
-selecty = (select >= 3) ? (30 * (select - 2)) : 0
 
 if _input != 0 {scr_soundeffect(asset_get_index("sfx_step"));}
-if (key_jump)
+if (key_jump2 || key_left2 == -1 || key_right2)
 {
     if select != 0
     {
@@ -83,7 +96,7 @@ if (key_jump)
         _opt[2] = variable_global_get(_opt[1])
         scr_soundeffect(asset_get_index("sfx_enemyprojectile"));
     }
-    else
+    else if (select == 0) && key_jump2
         instance_destroy()
 };
 if (key_slap2)
@@ -95,8 +108,10 @@ if (key_slap2)
 destroy_event=@'
 sprite_delete(spr_configmenu1)
 sprite_delete(spr_tobdog_summer)
+sprite_delete(spr_omori_cursor)
 audio_destroy_stream(mu_configmenu1)
 audio_destroy_stream(mu_options_summer)
+audio_destroy_stream(mu_omori_room_peaceful)
 audio_destroy_stream(sfx_harpnoise)
 instance_activate_all();
 audio_stop_sound(mu);
@@ -133,6 +148,7 @@ layer_set_visible(layer_get_id("Tiles_Foreground2"), !global.hidetiles);
 layer_set_visible(layer_get_id("Tiles_Foreground3"), !global.hidetiles);
 '
 drawgui_event=@'draw_set_font(global.bigfont);
+var _FontFix = (New ? 0 : -4)
 switch configmenu
 {
 	case 1:
@@ -141,7 +157,7 @@ switch configmenu
 		
 	case 2:
 		draw_set_color(c_black)
-		draw_rectangle(960, -10, -1, 540, false);
+		draw_rectangle(960, -1, -1, 540, false);
 		draw_set_color(c_white)
 		extreme2 += 0.5;
     
@@ -161,18 +177,64 @@ switch configmenu
 		draw_set_color(c_yellow);
 		draw_circle(774 + (cos(siner / 18) * 6), 120 + (sin(siner / 18) * 6), 84 + (sin(siner / 6) * 4), 0);
 		draw_set_color(c_gray);
-		draw_text_transformed(550 + sin(siner / 12), 250 + cos(siner / 12), "TRY TO WITHSTAND\nTHE SUN S LIFE-\nGIVING RAYS", 1, 1, -20);
+		draw_text_transformed(550 + sin(siner / 12), 250 + cos(siner / 12) + _FontFix, "TRY TO WITHSTAND\nTHE SUN S LIFE-\nGIVING RAYS", 1, 1, -20);
+		break
+		
+	default:
+		draw_set_color(c_black)
+		draw_rectangle(960, -1, -1, 540, false);
 		break
 }
 draw_set_colour(c_white);draw_set_halign(fa_left);draw_set_valign(fa_middle);
-var _col = (select == 0) ? c_white : c_gray
-draw_text_colour(50, 200 - selecty, "BACK", _col, _col, _col, _col, 1)
-for (var j=1; j<array_length(options);j++)
+var selecty,_y,_opt,_col
+switch configmenu
 {
-    var _opt = options[j]
-    _col = (select == j) ? c_white : c_gray
-    draw_text_colour(50, 200 + (j * 30) - selecty, _opt[0] + ": " + (_opt[2] ? "ON" : "OFF"), _col, _col, _col, _col, 1)
+	default:
+	_y = 30
+	selecty = ((select >= 3) ? (_y * (select - 2)) : 0)
+		for (var j=0; j<array_length(options);j++)
+		{
+			_opt = options[j]
+			_col = (select == j) ? c_white : c_gray
+			draw_text_colour(50, 200 + (j * 30) - selecty + _FontFix, _opt[0] + ((j != 0) ? (": " + (_opt[2] ? "ON" : "OFF")) : ""), _col, _col, _col, _col, 1)
+		}
+		break
+		
+	case 3:
+	_y = 120
+	selecty = ((select >= 1) ? (_y * (select - 1)) : 0)
+	options[select][3] = lerp(options[select][3], options[select][4], 0.075);
+	if options[select][3] <= -4
+		options[select][4] = 5
+	else if options[select][3] >= 4
+		options[select][4] = -5
+		draw_sprite_ext(spr_omori_cursor, 0, 80 + options[select][3], 200 - selecty, 1, 1, 0, c_white, (select == 0))
+		draw_text_colour(80, 200 - selecty + _FontFix, "BACK", c_white, c_white, c_white, c_white, 1)
+		for (var j=1; j<array_length(options);j++)
+		{
+			_opt = options[j]
+			_col = (select == j) ? c_white : c_gray
+			draw_sprite_ext(spr_omori_cursor, 0, 80 + options[j][3], 200 + ((j != 1) ? (j * _y) - 40 : 80) - selecty, 1, 1, 0, c_white, (select == j))
+			draw_sprite_ext(spr_omori_cursor, 0, 180 + options[j][3], 250 + ((j != 1) ? (j * _y) - 40 : 80) - selecty, 1, 1, 0, _col, !_opt[2])
+			draw_sprite_ext(spr_omori_cursor, 0, 380 + options[j][3], 250 + ((j != 1) ? (j * _y) - 40 : 80) - selecty, 1, 1, 0, _col, _opt[2])
+			draw_text_colour(80, 200 + ((j != 1) ? (j * _y) - 40 : 80) - selecty + _FontFix, _opt[0] + ": ", c_white, c_white, c_white, c_white, 1)
+			draw_text_colour(180, 250 + ((j != 1) ? (j * _y) - 40 : 80) - selecty + _FontFix, "OFF", c_white, c_white, c_white, c_white, 1)
+			draw_text_colour(380, 250 + ((j != 1) ? (j * _y) - 40 : 80) - selecty + _FontFix, "ON", c_white, c_white, c_white, c_white, 1)
+		}
+		break
 }
+
+if configmenu == 3
+{
+	draw_set_color(c_white)
+	draw_healthbar(0, 0, 960, 3, 100, c_black, c_white, c_white, 0, 0, 0);
+	draw_healthbar(0, 0, 3, 540, 100, c_black, c_white, c_white, 0, 0, 0);
+	draw_healthbar(0, 537, 960, 540, 100, c_black, c_white, c_white, 0, 0, 0);
+	draw_healthbar(957, 0, 960, 540, 100, c_black, c_white, c_white, 0, 0, 0);
+	draw_set_color(c_black)
+	draw_rectangle(1, 1, 959, 539, true);
+}
+
 if configmenu == 2
 {
 if (intro == 1)
