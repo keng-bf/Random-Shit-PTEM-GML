@@ -35,16 +35,19 @@ select = 0;
 spr_configmenu1 = ea("configmenu1")
 spr_tobdog_summer = ea("tobdog_summer", 2, 15, 22)
 spr_omori_cursor = ea("omori_cursor", 1, 40, 10)
+spr_configmenu4 = ea("configmenu4")
+spr_ym_select = ea("ym_select", 2, -8, -8)
 
 mu_configmenu1 = audio_create_stream("music/mu_configmenu1.ogg")
 mu_options_summer = audio_create_stream("music/mu_options_summer.ogg")
 mu_omori_room_peaceful = audio_create_stream("music/mu_omori_room_peaceful.ogg")
+mu_configmenu4 =  audio_create_stream("music/mu_configmenu4.ogg")
 sfx_harpnoise = audio_create_stream("music/sfx_harpnoise.ogg")
 
 //WIP
 TESTING = 0
-var _testing = 3
-configmenu = TESTING ? _testing : irandom_range(1, 3)
+var _testing = 4
+configmenu = TESTING ? _testing : irandom_range(1, 4)
 
 switch configmenu
 {
@@ -61,6 +64,9 @@ switch configmenu
 		}
 		break
 		
+	case 4:
+		mu = scr_music(mu_configmenu4)
+		audio_sound_pitch(mu, 0.8)
 	default:
 		mu = -4
 		break
@@ -88,7 +94,7 @@ else if select < 0
     select = array_length(options) - 1
 
 if _input != 0 {scr_soundeffect(asset_get_index("sfx_step"));}
-if (key_jump2 || key_left2 == -1 || key_right2)
+if (key_jump || key_left2 == -1 || key_right2)
 {
     if select != 0
     {
@@ -96,7 +102,7 @@ if (key_jump2 || key_left2 == -1 || key_right2)
         _opt[2] = variable_global_get(_opt[1])
         scr_soundeffect(asset_get_index("sfx_enemyprojectile"));
     }
-    else if (select == 0) && key_jump2
+    else if (select == 0) && key_jump
         instance_destroy()
 };
 if (key_slap2)
@@ -109,9 +115,12 @@ destroy_event=@'
 sprite_delete(spr_configmenu1)
 sprite_delete(spr_tobdog_summer)
 sprite_delete(spr_omori_cursor)
+sprite_delete(spr_configmenu4)
+sprite_delete(spr_ym_select)
 audio_destroy_stream(mu_configmenu1)
 audio_destroy_stream(mu_options_summer)
 audio_destroy_stream(mu_omori_room_peaceful)
+audio_destroy_stream(mu_configmenu4)
 audio_destroy_stream(sfx_harpnoise)
 instance_activate_all();
 audio_stop_sound(mu);
@@ -180,6 +189,11 @@ switch configmenu
 		draw_text_transformed(550 + sin(siner / 12), 250 + cos(siner / 12) + _FontFix, "TRY TO WITHSTAND\nTHE SUN S LIFE-\nGIVING RAYS", 1, 1, -20);
 		break
 		
+	case 4:
+		draw_set_color(c_black)
+		draw_rectangle(960, -1, -1, 540, false);
+		draw_sprite(spr_configmenu4, 0, 0, 0)
+		break
 	default:
 		draw_set_color(c_black)
 		draw_rectangle(960, -1, -1, 540, false);
@@ -222,17 +236,33 @@ switch configmenu
 			draw_text_colour(380, 250 + ((j != 1) ? (j * _y) - 40 : 80) - selecty + _FontFix, "ON", c_white, c_white, c_white, c_white, 1)
 		}
 		break
+		
+	case 4:
+	_y = 64
+	selecty = ((select >= 5) ? (_y * (select - 4)) : 150)
+	draw_sprite(spr_ym_select, siner, 0, (64 * select) - ((select >= 5) ? selecty : 0))
+	siner += 0.1
+		for (var j=0; j<array_length(options);j++)
+		{
+			_opt = options[j]
+			_col = (select == j) ? c_white : c_gray
+			draw_text_colour(50, ((select >= 5) ? 48 : 200) + (j * 64) - selecty + _FontFix, _opt[0] + ((j != 0) ? (": " + (_opt[2] ? "ON" : "OFF")) : ""), _col, _col, _col, _col, 1)
+		}
+		break
+		
 }
 
-if configmenu == 3
+switch configmenu
 {
-	draw_set_color(c_white)
-	draw_healthbar(0, 0, 960, 3, 100, c_black, c_white, c_white, 0, 0, 0);
-	draw_healthbar(0, 0, 3, 540, 100, c_black, c_white, c_white, 0, 0, 0);
-	draw_healthbar(0, 537, 960, 540, 100, c_black, c_white, c_white, 0, 0, 0);
-	draw_healthbar(957, 0, 960, 540, 100, c_black, c_white, c_white, 0, 0, 0);
-	draw_set_color(c_black)
-	draw_rectangle(1, 1, 959, 539, true);
+	case 3:
+		draw_set_color(c_white)
+		draw_healthbar(0, 0, 960, 3, 100, c_black, c_white, c_white, 0, 0, 0);
+		draw_healthbar(0, 0, 3, 540, 100, c_black, c_white, c_white, 0, 0, 0);
+		draw_healthbar(0, 537, 960, 540, 100, c_black, c_white, c_white, 0, 0, 0);
+		draw_healthbar(957, 0, 960, 540, 100, c_black, c_white, c_white, 0, 0, 0);
+		draw_set_color(c_black)
+		draw_rectangle(1, 1, 959, 539, true);
+	break
 }
 
 if configmenu == 2

@@ -4,12 +4,15 @@ var spr =
 	"spr_configmenu1",
 	"spr_tobdog_summer",
 	"spr_omori_cursor",
+	"spr_configmenu4",
+	"spr_ym_select",
 ]
 var sound =
 [
 	"mu_configmenu1",
 	"mu_options_summer",
 	"mu_omori_room_peaceful",
+	"mu_configmenu4",
 	"sfx_harpnoise",
 ]
 

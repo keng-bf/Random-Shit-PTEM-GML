@@ -26,7 +26,43 @@ spr_palette=ea("palette");spr_idle=ea("idle",13);spr_idle1=ea("idle1",36);spr_id
 ;escapemusic=sfx2("mu_botuctime");tauntsound=sfx2("taunt");sfx_mach1snd=sfx2("mach1");sfx_mach2snd=sfx2("mach2");sfx_mach3snd=sfx2("mach3");sfx_mach4snd=sfx2("mach4");lap2music=sfx2("mu_lap2")
 with (instance_create(0,0,obj_custom_object))
 {
-    visible=0;persistent=1;roomstart_event=@'
-if audio_is_playing(mu_entrance){audio_stop_sound(obj_music.musicID);obj_music.musicID=scr_music(audio_create_stream("char/bo/midway.ogg"))};if audio_is_playing(mu_title){audio_stop_sound(obj_music.musicID);obj_music.musicID=scr_music(audio_create_stream("char/bo/mu_hub.ogg"))};if audio_is_playing(mu_medievalsecret){audio_stop_sound(obj_music.secretmusicID);obj_music.secretmusicID=scr_music(audio_create_stream("char/bo/mu_secret.ogg"))}';
-    step_event=@'with(obj_player)if(state==0||state==104||state==121||state==92){if(key_shoot2){state=80;hsp=-5;if !grounded{sprite_index=spr_kungfuair1transition}else{sprite_index=choose(spr_kungfu1,spr_kungfu2,spr_kungfu3)};scr_soundeffect(sfx_swingding);image_index=0;instance_create(x,y,obj_crazyrunothereffect);if (movespeed<9){movespeed=9}}}';docommand("reload_gml")}
+    visible=0;persistent=1;
+roomstart_event=@'
+if audio_is_playing(mu_entrance)
+{
+	audio_stop_sound(obj_music.musicID);
+	obj_music.musicID=scr_music(audio_create_stream("char/bo/midway.ogg"))
+};
+if audio_is_playing(mu_title)
+{
+	audio_stop_sound(obj_music.musicID);
+	obj_music.musicID=scr_music(audio_create_stream("char/bo/mu_hub.ogg"))
+};
+if audio_is_playing(mu_medievalsecret)
+{
+	audio_stop_sound(obj_music.secretmusicID);
+	obj_music.secretmusicID=scr_music(audio_create_stream("char/bo/mu_secret.ogg"))
+}';
+step_event=@'
+with(obj_player)
+{
+	if (state == 0 || state == 104 || state == 121 || state == 92)
+	{
+		if(key_shoot2)
+		{
+			state=80;
+			hsp=-5;
+			if !grounded
+				sprite_index = spr_kungfuair1transition
+			else
+				sprite_index=choose(spr_kungfu1,spr_kungfu2,spr_kungfu3)
+			scr_soundeffect(sfx_swingding);
+			image_index=0;
+			instance_create(x,y,obj_crazyrunothereffect);
+			if (movespeed < 9)
+				movespeed=9
+		}
+	}
+}
+';docommand("reload_gml")}
 ;er(spr_itspizzatime,"itspizzatime",2,177,138,0.2);er(spr_player_rampjump,"rampjump",9);er(spr_beatbox,"beatbox",8);er(spr_rankD,"rankD",17,480,270,0.9);er(spr_breakdancenotes,"breakdancenotes",7,25,25,0);er(spr_rankC,"rankC",17,480,270,0.9);er(spr_rankB,"rankB",16,480,270,0.9);er(spr_rankA,"rankA",18,480,270,0.9);er(spr_rankS,"rankS",16,480,270,0.9);er(spr_rankP,"rankP",63,480,270,0.9);er(spr_rankEGGPLANT,"rankEGGPLANT",17,480,270,0.9);er(spr_chargeeffect,"chargeeffect",8,43,58);er(spr_superslameffect,"superslameffect",4,50,27)}
