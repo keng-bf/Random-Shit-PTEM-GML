@@ -215,7 +215,7 @@ switch configmenu
 		break
 }
 draw_set_colour(c_white);draw_set_halign(fa_left);draw_set_valign(fa_middle);
-var selecty,_y,_opt,_col
+var selecty,_y,_col
 switch configmenu
 {
 	default:
@@ -223,9 +223,8 @@ switch configmenu
 	selecty = ((select >= 3) ? (_y * (select - 2)) : 0)
 		for (var j=0; j<array_length(options);j++)
 		{
-			_opt = options[j]
 			_col = (select == j) ? c_white : c_gray
-			draw_text_colour(50, 200 + (j * 30) - selecty + _FontFix, _opt[0] + ((j != 0) ? (": " + (_opt[2] ? "ON" : "OFF")) : ""), _col, _col, _col, _col, 1)
+			draw_text_colour(50, 200 + (j * 30) - selecty + _FontFix, options[j][0] + ((j != 0) ? (": " + (options[j][2] ? "ON" : "OFF")) : ""), _col, _col, _col, _col, 1)
 		}
 		break
 		
@@ -241,12 +240,11 @@ switch configmenu
 		draw_text_colour(80, 200 - selecty + _FontFix, "BACK", c_white, c_white, c_white, c_white, 1)
 		for (var j=1; j<array_length(options);j++)
 		{
-			_opt = options[j]
 			_col = (select == j) ? c_white : c_gray
 			draw_sprite_ext(spr_omori_cursor, 0, 80 + options[j][3], 200 + ((j != 1) ? (j * _y) - 40 : 80) - selecty, 1, 1, 0, c_white, (select == j))
-			draw_sprite_ext(spr_omori_cursor, 0, 180 + options[j][3], 250 + ((j != 1) ? (j * _y) - 40 : 80) - selecty, 1, 1, 0, _col, !_opt[2])
-			draw_sprite_ext(spr_omori_cursor, 0, 380 + options[j][3], 250 + ((j != 1) ? (j * _y) - 40 : 80) - selecty, 1, 1, 0, _col, _opt[2])
-			draw_text_colour(80, 200 + ((j != 1) ? (j * _y) - 40 : 80) - selecty + _FontFix, _opt[0] + ": ", c_white, c_white, c_white, c_white, 1)
+			draw_sprite_ext(spr_omori_cursor, 0, 180 + options[j][3], 250 + ((j != 1) ? (j * _y) - 40 : 80) - selecty, 1, 1, 0, _col, !options[j][2])
+			draw_sprite_ext(spr_omori_cursor, 0, 380 + options[j][3], 250 + ((j != 1) ? (j * _y) - 40 : 80) - selecty, 1, 1, 0, _col, options[j][2])
+			draw_text_colour(80, 200 + ((j != 1) ? (j * _y) - 40 : 80) - selecty + _FontFix, options[j][0] + ": ", c_white, c_white, c_white, c_white, 1)
 			draw_text_colour(180, 250 + ((j != 1) ? (j * _y) - 40 : 80) - selecty + _FontFix, "OFF", c_white, c_white, c_white, c_white, 1)
 			draw_text_colour(380, 250 + ((j != 1) ? (j * _y) - 40 : 80) - selecty + _FontFix, "ON", c_white, c_white, c_white, c_white, 1)
 		}
@@ -258,11 +256,7 @@ switch configmenu
 	draw_sprite(spr_ym_select, siner, 0, (64 * select) - ((select >= 5) ? selecty : 0))
 	siner += 0.1
 		for (var j=0; j<array_length(options);j++)
-		{
-			_opt = options[j]
-			_col = (select == j) ? c_white : c_gray
-			draw_text_colour(50, ((select >= 5) ? 48 : 200) + (j * 64) - selecty + _FontFix, _opt[0] + ((j != 0) ? (": " + (_opt[2] ? "ON" : "OFF")) : ""), _col, _col, _col, _col, 1)
-		}
+			draw_text(50, ((select >= 5) ? 48 : 200) + (j * 64) - selecty + _FontFix, options[j][0] + ((j != 0) ? (": " + (options[j][2] ? "ON" : "OFF")) : ""))
 		break
 		
 }
