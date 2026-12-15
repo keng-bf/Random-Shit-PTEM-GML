@@ -9,14 +9,19 @@ function ea(_spr,_f=1,_x=0,_y=0,_spd=1)
         {show_message_async("spr_"+_spr+".png Missing!");exit}
 };
 
-global.temp_finalmoveset = obj_player.finalmoveset
-global.temp_editormode = obj_fakeeditor_old.editormode
+if variable_instance_exists(obj_player, "finalmoveset")
+	global.temp_finalmoveset = obj_player.finalmoveset
+if instance_exists(obj_fakeeditor_old)
+	global.temp_editormode = obj_fakeeditor_old.editormode
 
 with (instance_create_depth(-128,-128, -15990,obj_custom_object))
 {
 New = (asset_get_index("spr_player_PZ_idle") != -1) ? true : false
 var add_option = function(_text, _global)
-{array_push(options, [_text, _global])}
+{
+if variable_global_exists(_global)
+	array_push(options, [_text, _global])
+}
 options = [["BACK", "", 0]] 
 add_option("SHOW COLLISIONS", "showcollisions") 
 add_option("OLD ASSETS", "oldsprites") 
@@ -41,7 +46,7 @@ spr_ym_select = ea("ym_select", 2, -8, -8)
 mu_configmenu1 = audio_create_stream("music/mu_configmenu1.ogg")
 mu_options_summer = audio_create_stream("music/mu_options_summer.ogg")
 mu_omori_room_peaceful = audio_create_stream("music/mu_omori_room_peaceful.ogg")
-mu_configmenu4 =  audio_create_stream("music/mu_configmenu4.ogg")
+mu_configmenu4 = audio_create_stream("music/mu_configmenu4.ogg")
 sfx_harpnoise = audio_create_stream("music/sfx_harpnoise.ogg")
 
 //WIP
@@ -126,6 +131,7 @@ instance_activate_all();
 audio_stop_sound(mu);
 audio_resume_all();
 scr_soundeffect(asset_get_index("sfx_switch2"));
+if variable_global_exists("showcollisions") {
 if New
 {
 	obj_virtual_controller_manager.showcollisions = global.showcollisions;
@@ -133,9 +139,14 @@ if New
 }
 else
 	event_perform_object(obj_virtual_controller_manager, ev_other, ev_room_start);
+}
+if variable_global_exists("oldsprites") {
 with (obj_pizzaboxunopen) sprite_index = global.oldsprites ? spr_pizzaboxunopen : spr_pizzaboxunopen_1;
 with (obj_pizzaface) sprite_index = global.oldsprites ? spr_pizzaface : spr_pizzaface_1;
-with (obj_machalleffect) sprite_index = global.oldsprites ? spr_cloudeffect : spr_cloudeffect_1;
+if asset_get_index("spr_cloudeffect_1") != -1
+	with (obj_machalleffect) sprite_index = global.oldsprites ? spr_cloudeffect : spr_cloudeffect_1;
+}
+if variable_global_exists("temp_finalmoveset") {
 with (obj_player)
 {
     finalmoveset = global.temp_finalmoveset;
@@ -145,7 +156,10 @@ with (obj_player)
 		input_buffer_slap = global.temp_finalmoveset ? 0 : 8;
 	}
 }
-with (obj_fakeeditor_old) editormode = global.temp_editormode
+}
+if variable_global_exists("temp_editormode")
+	with (obj_fakeeditor_old) editormode = global.temp_editormode
+if variable_global_exists("hidetiles") {
 layer_set_visible(layer_get_id("Tiles_BG"), !global.hidetiles);
 layer_set_visible(layer_get_id("Tiles_BG2"), !global.hidetiles);
 layer_set_visible(layer_get_id("Tiles_BG3"), !global.hidetiles);
@@ -155,6 +169,7 @@ layer_set_visible(layer_get_id("Tiles_3"), !global.hidetiles);
 layer_set_visible(layer_get_id("Tiles_Foreground1"), !global.hidetiles);
 layer_set_visible(layer_get_id("Tiles_Foreground2"), !global.hidetiles);
 layer_set_visible(layer_get_id("Tiles_Foreground3"), !global.hidetiles);
+}
 '
 drawgui_event=@'draw_set_font(global.bigfont);
 var _FontFix = (New ? 0 : -4)
