@@ -91,7 +91,6 @@ if intro
 	exit;
 scr_getinput();
 var _input=(key_down2-key_up2);
-var _opt = options[select]
 select += _input
 if select > array_length(options) - 1
     select = 0
@@ -103,8 +102,8 @@ if (key_jump || key_left2 == -1 || key_right2)
 {
     if select != 0
     {
-        variable_global_set(_opt[1], !_opt[2])
-        _opt[2] = variable_global_get(_opt[1])
+        variable_global_set(options[select][1], !options[select][2])
+        options[select][2] = variable_global_get(options[select][1])
         scr_soundeffect(asset_get_index("sfx_enemyprojectile"));
     }
     else if (select == 0) && key_jump
