@@ -1,0 +1,6 @@
+gml
+if variable_global_exists("savecharacter")
+{
+	for (var i=0; i<array_length(global.savecharacter);i++)
+		variable_instance_set(obj_player, global.savecharacter[i][0], global.savecharacter[i][1])
+}
