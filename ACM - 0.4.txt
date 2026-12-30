@@ -3,10 +3,11 @@ scr_soundeffect(asset_get_index("sfx_switch1"))
 
 function ea(_spr,_f=1,_x=0,_y=0,_spd=1)
 {
-    if file_exists("sprites/spr_"+_spr+".png")
-        {var s=sprite_add("sprites/spr_"+_spr+".png",_f,0,0,_x,_y);sprite_set_speed(s,_spd,1);return s}
+	var spr = "sprites/spr_"+_spr+".png"
+    if file_exists(spr)
+        {var s=sprite_add(spr,_f,0,0,_x,_y);sprite_set_speed(s,_spd,1);return s}
     else
-        {show_message_async("spr_"+_spr+".png Missing!");exit}
+        {show_message_async(spr+" Missing!");exit}
 };
 
 if variable_instance_exists(obj_player, "finalmoveset")
@@ -14,9 +15,8 @@ if variable_instance_exists(obj_player, "finalmoveset")
 if instance_exists(obj_fakeeditor_old)
 	global.temp_editormode = obj_fakeeditor_old.editormode
 
-with (instance_create_depth(-128,-128, -15990,obj_custom_object))
-{
-New = (asset_get_index("spr_player_PZ_idle") != -1) ? true : false
+with (instance_create_depth(-128,-128, -15990,obj_custom_object)) {
+New = (asset_get_index("spr_player_PZ_idle") != -1) ? true : false //if your PTEM mod contains this sprite, please modify this section
 var add_option = function(_text, _global)
 {
 if variable_global_exists(_global)

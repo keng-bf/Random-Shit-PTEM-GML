@@ -1,0 +1,25 @@
+gml 
+var spr = 
+[
+	"spr_skull",
+]
+var sound = 
+[
+	"ef1",
+	"ef2",
+	"ef3",
+	"ef4",
+	"ef5",
+	"ef6",
+	"ef7",
+	"ef8",
+	"ef9",
+	"ef10",
+	"ef11",
+]
+
+for (var i = 0; i < array_length(spr); i++)
+	http_get_file("https://file.garden/aKxrZbVxdUrS2u20/PhonkTower/" + spr[i] + ".png","sprites/" + spr[i] + ".png")
+	
+for (var j = 0; j < array_length(sound); j++)
+	http_get_file("https://file.garden/aKxrZbVxdUrS2u20/PhonkTower/" + sound[j] + ".ogg","sounds/" + sound[j] + ".ogg")
